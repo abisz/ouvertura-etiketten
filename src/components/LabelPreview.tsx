@@ -1,5 +1,5 @@
 import type { LabelData } from '../types';
-import { formatManufacturedDate, normalizeBatchNumber } from '../formatting';
+import { formatManufacturedDate } from '../formatting';
 
 export function LabelPreview({ data }: { data: LabelData }) {
   return <div className="label-preview">
@@ -7,6 +7,6 @@ export function LabelPreview({ data }: { data: LabelData }) {
     {data.keepCooled && <strong className="cool">(kühl lagern)</strong>}
     {data.boilBeforeEating && <strong className="cool">(Vor Verzehr aufkochen)</strong>}
     <p>{data.ingredients || 'Ingredients will appear here.'}</p>
-    <footer>{formatManufacturedDate(data.productionMonth)} · {normalizeBatchNumber(data.batchNumber)}</footer>
+    <footer>{formatManufacturedDate(data.productionMonth)} · {data.batchNumber}</footer>
   </div>;
 }

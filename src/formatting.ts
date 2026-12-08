@@ -11,8 +11,3 @@ export function formatManufacturedDate(value: string) {
   return `herg. ${month}/${year}`;
 }
 
-export function normalizeBatchNumber(value: string) {
-  const digits = value.replace(/\D/g, '').slice(-4);
-  return `LP${digits.padStart(4, '0')}`;
-}
-

@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import type {LabelData} from './types';
 import {generateLabelsPdf} from './pdf/generateLabelsPdf';
-import {getCurrentYearMonthValue, normalizeBatchNumber} from './formatting';
+import {getCurrentYearMonthValue} from './formatting';
 import {LABEL_SHEET_LAYOUTS} from './pdf/layoutPresets';
 // @ts-ignore
 import './styles.css';
@@ -36,7 +36,7 @@ function loadStoredData(): LabelData {
             boilBeforeEating: typeof parsed.boilBeforeEating === 'boolean' ? parsed.boilBeforeEating : defaultData.boilBeforeEating,
             ingredients: typeof parsed.ingredients === 'string' ? parsed.ingredients : defaultData.ingredients,
             productionMonth: typeof parsed.productionMonth === 'string' ? parsed.productionMonth : defaultData.productionMonth,
-            batchNumber: normalizeBatchNumber(typeof parsed.batchNumber === 'string' ? parsed.batchNumber : defaultData.batchNumber),
+            batchNumber: typeof parsed.batchNumber === 'string' ? parsed.batchNumber : defaultData.batchNumber,
             labelSheetPreset: normalizeSheetPreset(parsed.labelSheetPreset),
         };
     } catch {
@@ -77,7 +77,7 @@ export default function App() {
                 <label>Herstellungsmonat<input type="month" value={data.productionMonth}
                                                 onChange={e => updateData({productionMonth: e.target.value})}/></label>
                 <label>Chargennummer<input value={data.batchNumber}
-                                                   onChange={e => updateData({batchNumber: normalizeBatchNumber(e.target.value)})}/></label>
+                                                   onChange={e => updateData({batchNumber: e.target.value})}/></label>
                 <label>Etikettenpapier
                     <select value={data.labelSheetPreset}
                             onChange={e => updateData({labelSheetPreset: normalizeSheetPreset(e.target.value)})}>

@@ -1,6 +1,6 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib';
 import type { LabelData } from '../types';
-import { formatManufacturedDate, normalizeBatchNumber } from '../formatting';
+import { formatManufacturedDate } from '../formatting';
 import { A4, mmToPt } from './measurements';
 import { getLabelSheetLayout } from './layoutPresets';
 
@@ -272,7 +272,7 @@ export async function generateLabelsPdf(data: LabelData) {
       const titleText = data.title.trim() || 'Product name';
       const ingredientText = data.ingredients.trim() || 'Ingredients';
       const manufacturedDate = formatManufacturedDate(data.productionMonth);
-      const batchNumber = normalizeBatchNumber(data.batchNumber);
+      const batchNumber = data.batchNumber;
       const isRound = layout.shape === 'round';
       const footerLines = isRound
         ? [manufacturedDate, batchNumber]
